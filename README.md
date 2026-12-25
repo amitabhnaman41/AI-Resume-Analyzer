@@ -2,8 +2,13 @@
 
 A web application that analyzes resumes using AI-based skill matching and suggests matching jobs.
 
+## Live Website
+https://ai-resume-analyzer-g51v.onrender.com
+
 ## Features
 - User signup and login
+- Admin dashboard with registered users list
+- Every user sees only their own data
 - Upload resume in PDF format
 - Extract email and phone number from resume
 - AI skill detection from resume
@@ -15,11 +20,16 @@ A web application that analyzes resumes using AI-based skill matching and sugges
 - Missing skills detection
 - AI course suggestions
 - AI resume improvement tips
+- Interview questions based on skills
 - Job portal with search, filter and apply option
+- Add new job with company and salary
+- Compare two resumes
 - My Applications page
+- My Profile page
 - Upload history saved in database
-- Admin dashboard with statistics
 - Dark and Light mode
+- Responsive design for mobile
+- Chatbot assistant
 - Download analysis report
 
 ## Technologies Used
@@ -31,6 +41,8 @@ A web application that analyzes resumes using AI-based skill matching and sugges
 - SQLite
 - PyPDF2
 - scikit-learn
+- Gunicorn
+- Render
 
 ## How to Run
 1. Install requirements: pip install -r requirements.txt
