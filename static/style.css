@@ -1,0 +1,366 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1e272e;
+    color: white;
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+body.light-mode {
+    background-color: #f4f6fb;
+    color: #222222;
+}
+
+nav {
+    width: 100%;
+    background-color: #2f3640;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+body.light-mode nav {
+    background-color: white;
+}
+
+nav::before {
+    content: "🎓 AI Resume Analyzer";
+    font-size: 19px;
+    font-weight: bold;
+    margin-right: auto;
+}
+
+nav a {
+    background-color: #dfe6e9;
+    color: #222222;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    background-color: #ff4757;
+    color: white;
+}
+
+.mode-btn {
+    position: fixed;
+    top: 72px;
+    right: 20px;
+    z-index: 999;
+}
+
+h1 {
+    font-size: 38px;
+    margin: 35px 10px 10px 10px;
+}
+
+h2 {
+    margin: 25px 10px 12px 10px;
+    scroll-margin-top: 20px;
+}
+
+p {
+    font-size: 16px;
+    margin: 8px 10px;
+}
+
+form {
+    background-color: white;
+    color: #222222;
+    width: 480px;
+    max-width: 94%;
+    margin: 25px auto;
+    padding: 28px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 90%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 25px;
+    text-align: center;
+}
+
+input[type="file"] {
+    color: #333333;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+button {
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e84118;
+}
+
+a {
+    display: inline-block;
+    background-color: #dfe6e9;
+    color: #222222;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 11px 22px;
+    margin: 6px;
+    border-radius: 25px;
+}
+
+a:hover {
+    background-color: #ff4757;
+    color: white;
+}
+
+.card {
+    background-color: white;
+    color: #222222;
+    width: 700px;
+    max-width: 94%;
+    margin: 20px auto;
+    padding: 22px 18px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    width: 780px;
+    max-width: 94%;
+    margin: 22px auto;
+}
+
+.stat-card {
+    background-color: white;
+    color: #222222;
+    border-radius: 16px;
+    padding: 16px 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    animation: uparAao 0.7s ease;
+}
+
+.stat-card h2 {
+    color: #ff4757;
+    font-size: 34px;
+    margin: 4px;
+}
+
+.home-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 680px;
+    max-width: 94%;
+    margin: 28px auto;
+}
+
+.home-links a {
+    display: block;
+    margin: 0;
+    padding: 16px 10px;
+    font-size: 17px;
+    transition: transform 0.2s ease;
+}
+
+.home-links a:hover {
+    transform: scale(1.04);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    width: 860px;
+    max-width: 94%;
+    margin: 20px auto;
+}
+
+.feature-card {
+    background-color: white;
+    color: #222222;
+    border-radius: 16px;
+    padding: 20px 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    animation: uparAao 0.7s ease;
+}
+
+.progress {
+    width: 90%;
+    height: 24px;
+    background-color: #dfe6e9;
+    border-radius: 20px;
+    margin: 15px auto;
+    overflow: hidden;
+}
+
+.progress-bar, .bar {
+    height: 100%;
+    background-color: #2ed573;
+    border-radius: 20px;
+}
+
+.history-table {
+    width: 860px;
+    max-width: 94%;
+    margin: 25px auto;
+    border-collapse: collapse;
+    background-color: white;
+    color: #222222;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.history-table th {
+    background-color: #ff4757;
+    color: white;
+    padding: 14px 10px;
+}
+
+.history-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 15px;
+}
+
+#jumpMenu {
+    width: 94%;
+    max-width: 900px;
+    margin: 18px auto;
+    text-align: center;
+}
+
+#jumpMenu button {
+    padding: 7px 13px;
+    margin: 3px;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 45px;
+    padding: 18px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+#chatBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 13px 22px;
+}
+
+#chatBox {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 320px;
+    max-width: 92%;
+    background-color: white;
+    color: #222222;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+    text-align: left;
+}
+
+#chatMessages {
+    height: 220px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+#chatInput {
+    width: 66%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #cccccc;
+}
+
+.quick-questions {
+    margin: 10px 0;
+}
+
+.quick-questions button {
+    padding: 6px 11px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+@keyframes uparAao {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 800px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    nav::before {
+        width: 100%;
+        margin: 0 0 8px 0;
+        font-size: 17px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 7px 11px;
+    }
+
+    .mode-btn {
+        position: static;
+        margin: 14px auto 0 auto;
+        display: block;
+    }
+
+    .stats, .home-links, .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}

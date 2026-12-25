@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="mode-btn" onclick="changeMode()">Dark / Light Mode</button>
+
+    <h1>Admin Dashboard</h1>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ total_resumes }}</h2>
+            <p>📄 Total Resumes Analyzed</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ total_applications }}</h2>
+            <p>💼 Total Job Applications</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ total_users }}</h2>
+            <p>👥 Total Registered Users</p>
+        </div>
+    </div>
+
+    <div class="stats" style="grid-template-columns: 1fr 1fr; width: 520px;">
+        <div class="stat-card">
+            <h2>{{ avg_score }}%</h2>
+            <p>📊 Average Resume Score</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ max_score }}%</h2>
+            <p>🏆 Highest Resume Score</p>
+        </div>
+    </div>
+
+    <h2>Registered Users</h2>
+    <table class="history-table">
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Resumes</th>
+            <th>Applications</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>{{ user[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Go Back</a>
+
+    <footer>
+        <p>Made by Amitabh Naman | AI Resume Analyzer & Job Portal</p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem("mode") == "light") {
+            document.body.classList.add("light-mode");
+        }
+        function changeMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+    </script>
+</body>
+</html>

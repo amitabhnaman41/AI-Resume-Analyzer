@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="mode-btn" onclick="changeMode()">Dark / Light Mode</button>
+
+    <h1>My Profile</h1>
+
+    <div class="card">
+        <h2>Welcome, {{ username }}</h2>
+        <p>Email: {{ email }}</p>
+        <p>Total Resumes Uploaded: {{ total_resumes }}</p>
+        <p>Total Jobs Applied: {{ total_applications }}</p>
+        <p>Best Resume Score: {{ max_score }}%</p>
+    </div>
+
+    <a href="/">Go Back</a>
+
+    <footer>
+        <p>Made by Amitabh Naman | AI Resume Analyzer & Job Portal</p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem("mode") == "light") {
+            document.body.classList.add("light-mode");
+        }
+        function changeMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+    </script>
+</body>
+</html>

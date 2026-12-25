@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="mode-btn" onclick="changeMode()">Dark / Light Mode</button>
+
+    <div id="jumpMenu"></div>
+
+    <h1>Resume Analysis Result</h1>
+    <button onclick="downloadReport()">Download Report</button>
+
+    <div class="card">
+        <h2>Candidate Details</h2>
+        <p>Email: {{ email }}</p>
+        <p>Phone: {{ phone }}</p>
+        <p>Experience Level: {{ level }}</p>
+        <p>Expected Salary: {{ salary }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Resume Score: {{ score }}%</h2>
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ score }}%"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Best Job For You</h2>
+        <p>{{ best_job }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Your Skills</h2>
+        {% for skill in skills %}
+            <p>{{ skill }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Matching Jobs</h2>
+        {% for job in jobs %}
+            <p>{{ job }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>AI Job Similarity (TF-IDF)</h2>
+        {% for job in ai_jobs %}
+            <p>{{ job }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Missing Skills</h2>
+        {% for skill in missing %}
+            <p>{{ skill }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>AI Course Suggestions</h2>
+        {% for course in courses %}
+            <p>{{ course }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>AI Resume Tips</h2>
+        {% for tip in tips %}
+            <p>{{ tip }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Interview Questions For You</h2>
+        {% for question in questions %}
+            <p>{{ question }}</p>
+        {% endfor %}
+    </div>
+
+    <a href="/">Go Back</a>
+
+    <footer>
+        <p>Made by Amitabh Naman | AI Resume Analyzer & Job Portal</p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem("mode") == "light") {
+            document.body.classList.add("light-mode");
+        }
+        function changeMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+
+        var menu = document.getElementById("jumpMenu");
+        var headings = document.querySelectorAll(".card h2");
+        headings.forEach(function(heading, index) {
+            heading.id = "section" + index;
+            var btn = document.createElement("button");
+            btn.innerText = heading.innerText;
+            btn.onclick = function() {
+                document.getElementById("section" + index).scrollIntoView({behavior: "smooth"});
+            };
+            menu.appendChild(btn);
+        });
+
+        function downloadReport() {
+            var report = "AI Resume Analysis Report\n\n";
+            report += "Email: {{ email }}\n";
+            report += "Phone: {{ phone }}\n";
+            report += "Resume Score: {{ score }}%\n";
+            report += "Experience Level: {{ level }}\n";
+            report += "Expected Salary: {{ salary }}\n";
+            report += "Best Job: {{ best_job }}\n";
+            var blob = new Blob([report], {type: "text/plain"});
+            var link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "resume_report.txt";
+            link.click();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer & Job Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="mode-btn" onclick="changeMode()">Dark / Light Mode</button>
+
+    <h1>AI Resume Analyzer & Job Portal</h1>
+    <p>Upload your resume and find your matching jobs</p>
+    <h2>Welcome, {{ session["user"] }}</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ total }}</h2>
+            <p>📄 Resumes Analyzed</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ total_applications }}</h2>
+            <p>💼 Jobs Applied</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ max_score }}%</h2>
+            <p>🏆 Best Score</p>
+        </div>
+    </div>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="resume" required>
+        <br><br>
+        <button type="submit" id="analyzeBtn">Analyze Resume</button>
+    </form>
+
+    <div class="home-links">
+        <a href="/jobs">💼 View All Jobs</a>
+        <a href="/history">📜 View History</a>
+                {% if session["user"] == "admin" %}
+        <a href="/dashboard">📊 View Dashboard</a>
+        {% endif %}
+        <a href="/profile">👤 View My Profile</a>
+        <a href="/add-job">➕ Add New Job</a>
+        <a href="/compare">⚖️ Compare Two Resumes</a>
+    </div>
+
+    <h2>Why Use This Portal?</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🤖 AI Skill Detection</h3>
+            <p>Skills are detected automatically from your resume</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎯 Smart Job Matching</h3>
+            <p>Matching jobs with percentage for every resume</p>
+        </div>
+        <div class="feature-card">
+            <h3>📚 Missing Skills</h3>
+            <p>Missing skills and course suggestions to improve</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made by Amitabh Naman | AI Resume Analyzer & Job Portal</p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem("mode") == "light") {
+            document.body.classList.add("light-mode");
+        }
+        function changeMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+    </script>
+        <button id="chatBtn" onclick="toggleChat()">💬 Chat</button>
+
+    <div id="chatBox">
+        <h3>AI Assistant</h3>
+        <div id="chatMessages">
+            <p><b>Bot:</b> Hello! Ask me about jobs, resume, skills or score.</p>
+        </div>
+        <input type="text" id="chatInput" placeholder="Type your question">
+        <button onclick="sendChat()">Send</button>
+    </div>
+
+    <script>
+        function toggleChat() {
+            var box = document.getElementById("chatBox");
+            if (box.style.display == "block") {
+                box.style.display = "none";
+            } else {
+                box.style.display = "block";
+            }
+        }
+
+        function sendChat() {
+            var input = document.getElementById("chatInput");
+            var question = input.value.toLowerCase();
+            var messages = document.getElementById("chatMessages");
+            var answer = "Sorry, I do not understand. Ask about jobs, resume, skills or score.";
+
+            if (question.includes("job")) {
+                answer = "Click View All Jobs to see jobs and apply.";
+            } else if (question.includes("resume")) {
+                answer = "Choose your PDF resume and click Analyze Resume.";
+            } else if (question.includes("skill")) {
+                answer = "Upload resume, missing skills and courses will be shown in result.";
+            } else if (question.includes("score")) {
+                answer = "Score depends on how many skills are found in your resume.";
+            } else if (question.includes("interview")) {
+                answer = "Interview questions come in result page based on your skills.";
+            } else if (question.includes("hello") || question.includes("hi")) {
+                answer = "Hello! How can I help you?";
+            }
+
+            messages.innerHTML += "<p><b>You:</b> " + input.value + "</p>";
+            messages.innerHTML += "<p><b>Bot:</b> " + answer + "</p>";
+            input.value = "";
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+        <script>
+        function showLoading() {
+            var btn = document.getElementById("analyzeBtn");
+            btn.innerHTML = "⏳ Analyzing Resume...";
+        }
+    </script>
+
+
+</body>
+</html>

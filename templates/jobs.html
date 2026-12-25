@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="mode-btn" onclick="changeMode()">Dark / Light Mode</button>
+
+    <h1>Available Jobs</h1>
+
+    <input type="text" id="searchBox" placeholder="Search job" onkeyup="searchJob()" style="width: 480px; max-width: 94%; padding: 13px; border-radius: 25px; border: 1px solid #cccccc; text-align: center; font-size: 15px;">
+    <br><br>
+    <button onclick="filterJob('all')">All Jobs</button>
+    <button onclick="filterJob('developer')">Developer</button>
+    <button onclick="filterJob('data')">Data</button>
+    <br><br>
+    <a href="/applications">My Applications</a>
+
+    <div class="feature-grid" id="jobList">
+        <div class="feature-card job-card">
+            <h3>Python Developer</h3>
+            <p>TechSoft Company</p>
+            <p>Rs. 4,00,000 per year</p>
+            <a href="/apply/Python Developer">Apply</a>
+        </div>
+        <div class="feature-card job-card">
+            <h3>Java Developer</h3>
+            <p>InfoTech Company</p>
+            <p>Rs. 4,50,000 per year</p>
+            <a href="/apply/Java Developer">Apply</a>
+        </div>
+        <div class="feature-card job-card">
+            <h3>Web Developer</h3>
+            <p>WebSolutions Company</p>
+            <p>Rs. 3,50,000 per year</p>
+            <a href="/apply/Web Developer">Apply</a>
+        </div>
+        <div class="feature-card job-card">
+            <h3>Data Analyst</h3>
+            <p>DataWorks Company</p>
+            <p>Rs. 5,00,000 per year</p>
+            <a href="/apply/Data Analyst">Apply</a>
+        </div>
+        <div class="feature-card job-card">
+            <h3>Data Scientist</h3>
+            <p>AILabs Company</p>
+            <p>Rs. 6,00,000 per year</p>
+            <a href="/apply/Data Scientist">Apply</a>
+        </div>
+        <div class="feature-card job-card">
+            <h3>IT Support Executive</h3>
+            <p>SupportPro Company</p>
+            <p>Rs. 3,00,000 per year</p>
+            <a href="/apply/IT Support Executive">Apply</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made by Amitabh Naman | AI Resume Analyzer & Job Portal</p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem("mode") == "light") {
+            document.body.classList.add("light-mode");
+        }
+        function changeMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+        function searchJob() {
+            var text = document.getElementById("searchBox").value.toLowerCase();
+            var cards = document.querySelectorAll(".job-card");
+            cards.forEach(function(card) {
+                if (card.innerText.toLowerCase().includes(text)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+        function filterJob(type) {
+            var cards = document.querySelectorAll(".job-card");
+            cards.forEach(function(card) {
+                if (type == "all" || card.innerText.toLowerCase().includes(type)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

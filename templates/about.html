@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+              <a href="/logout">Logout</a>
+    </nav>
+    <br><br>
+
+    <h1>About This Project</h1>
+    <p>AI Resume Analyzer & Job Portal is a web application that helps students find suitable jobs based on their resume skills.</p>
+    <p>It uses TF-IDF and Cosine Similarity, which are Natural Language Processing techniques, to match resumes with job descriptions.</p>
+    <p>Technologies Used: Python, Flask, HTML, CSS, JavaScript, SQLite and scikit-learn.</p>
+
+    <button class="mode-btn" onclick="toggleMode()">Dark / Light Mode</button>
+
+    <script>
+        if (localStorage.getItem("mode") === "light") {
+            document.body.classList.add("light-mode");
+        }
+        function toggleMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+    </script>
+</body>
+</html>

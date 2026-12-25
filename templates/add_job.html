@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Job</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="mode-btn" onclick="changeMode()">Dark / Light Mode</button>
+
+    <h1>Add New Job</h1>
+    <p>{{ message }}</p>
+
+    <form method="POST">
+        <input type="text" name="title" placeholder="Job Title" required>
+        <br><br>
+        <input type="text" name="company" placeholder="Company Name" required>
+        <br><br>
+        <input type="text" name="salary" placeholder="Salary" required>
+        <br><br>
+        <input type="text" name="skills" placeholder="Skills" required>
+        <br><br>
+        <button type="submit">Add Job</button>
+    </form>
+
+    <h2>Jobs Added By Users</h2>
+    {% for job in jobs %}
+        <div class="card">
+            <h3>{{ job[1] }}</h3>
+            <p>Company: {{ job[2] }}</p>
+            <p>Salary: {{ job[3] }}</p>
+            <p>Skills: {{ job[4] }}</p>
+            <a href="/apply/{{ job[1] }}">Apply Now</a>
+        </div>
+    {% endfor %}
+
+    <footer>
+        <p>Made by Amitabh Naman | AI Resume Analyzer & Job Portal</p>
+    </footer>
+
+    <script>
+        if (localStorage.getItem("mode") == "light") {
+            document.body.classList.add("light-mode");
+        }
+        function changeMode() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("mode", "light");
+            } else {
+                localStorage.setItem("mode", "dark");
+            }
+        }
+    </script>
+</body>
+</html>
