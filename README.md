@@ -3,7 +3,7 @@
 A web application that analyzes resumes using AI-based skill matching and suggests matching jobs.
 
 ## Live Website
-https://ai-resume-analyzer-g51v.onrender.com
+https://ai-resume-analyzer-o2ea.onrender.com
 
 ## Features
 - User signup and login
@@ -47,4 +47,4 @@ https://ai-resume-analyzer-g51v.onrender.com
 ## How to Run
 1. Install requirements: pip install -r requirements.txt
 2. Run the project: python app.py
-3. Open in browser: http://127.0.0.1:5000
+3. Open in browser: 127.0.0.1:5000
